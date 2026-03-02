@@ -1,0 +1,113 @@
+---
+---
+
+<section id="about" class="relative py-32 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section heading -->
+    <div class="reveal mb-16">
+      <p class="text-accent-cyan text-sm font-medium tracking-[0.3em] uppercase mb-3">Get to know me</p>
+      <h2 class="text-4xl md:text-5xl font-bold">
+        About <span class="gradient-text">Me</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Text side -->
+      <div class="reveal-left space-y-6">
+        <p class="text-text-secondary text-lg leading-relaxed">
+          I'm <span class="text-text-primary font-medium">Filip Melnic</span>, a passionate developer
+          who loves building <span class="text-accent-cyan">beautiful</span>, performant, and
+          <span class="text-accent-purple">innovative</span> digital experiences.
+        </p>
+        <p class="text-text-secondary leading-relaxed">
+          With a strong foundation in modern web technologies, I craft solutions that blend
+          clean code with creative design. I'm driven by curiosity and a constant desire to
+          push the boundaries of what's possible on the web.
+        </p>
+        <p class="text-text-secondary leading-relaxed">
+          When I'm not coding, you'll find me exploring new technologies, contributing
+          to open source, or diving into the latest developments in the tech world.
+        </p>
+
+        <!-- Quick stats -->
+        <div class="grid grid-cols-3 gap-4 pt-6">
+          <div class="glass rounded-2xl p-4 text-center gradient-border">
+            <p class="text-2xl md:text-3xl font-bold gradient-text">3+</p>
+            <p class="text-text-secondary text-xs mt-1">Years Exp.</p>
+          </div>
+          <div class="glass rounded-2xl p-4 text-center gradient-border">
+            <p class="text-2xl md:text-3xl font-bold gradient-text">20+</p>
+            <p class="text-text-secondary text-xs mt-1">Projects</p>
+          </div>
+          <div class="glass rounded-2xl p-4 text-center gradient-border">
+            <p class="text-2xl md:text-3xl font-bold gradient-text">10+</p>
+            <p class="text-text-secondary text-xs mt-1">Technologies</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative 3D card -->
+      <div class="reveal-right flex justify-center">
+        <div class="tilt-card glass rounded-3xl p-8 w-full max-w-sm gradient-border" id="about-card">
+          <div class="space-y-6">
+            <!-- Code block aesthetic -->
+            <div class="rounded-2xl bg-bg-primary/60 p-5 font-mono text-sm">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+              </div>
+              <p class="text-text-secondary">
+                <span class="text-accent-purple">const</span>
+                <span class="text-accent-cyan"> developer</span>
+                <span class="text-text-secondary"> = {</span>
+              </p>
+              <p class="pl-4 text-text-secondary">
+                <span class="text-accent-blue">name</span>:
+                <span class="text-green-400"> "Filip"</span>,
+              </p>
+              <p class="pl-4 text-text-secondary">
+                <span class="text-accent-blue">role</span>:
+                <span class="text-green-400"> "Developer"</span>,
+              </p>
+              <p class="pl-4 text-text-secondary">
+                <span class="text-accent-blue">loves</span>:
+                <span class="text-green-400"> "Clean Code"</span>,
+              </p>
+              <p class="pl-4 text-text-secondary">
+                <span class="text-accent-blue">available</span>:
+                <span class="text-accent-cyan"> true</span>,
+              </p>
+              <p class="text-text-secondary">};</p>
+            </div>
+
+            <!-- Decorative status -->
+            <div class="flex items-center gap-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-accent-cyan animate-pulse-glow"></div>
+              <p class="text-text-secondary text-sm">Available for new projects</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const card = document.getElementById("about-card") as HTMLElement;
+  if (card) {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -8;
+      const rotateY = ((x - centerX) / centerX) * 8;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  }
+</script>

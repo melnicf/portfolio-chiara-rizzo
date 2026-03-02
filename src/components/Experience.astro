@@ -1,0 +1,87 @@
+---
+const experiences = [
+  {
+    role: "Senior Developer",
+    company: "Tech Innovations Inc.",
+    period: "2024 — Present",
+    description:
+      "Leading frontend architecture and building scalable web applications. Mentoring junior developers and driving technical decisions across the team.",
+    tags: ["React", "TypeScript", "AWS"],
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Digital Agency Co.",
+    period: "2023 — 2024",
+    description:
+      "Built end-to-end web solutions for clients across industries. Delivered 15+ projects on time with a focus on performance and accessibility.",
+    tags: ["Next.js", "Node.js", "PostgreSQL"],
+  },
+  {
+    role: "Frontend Developer",
+    company: "StartupXYZ",
+    period: "2022 — 2023",
+    description:
+      "Developed responsive user interfaces and interactive components. Reduced page load times by 40% through optimization and lazy loading strategies.",
+    tags: ["Vue.js", "Tailwind", "Firebase"],
+  },
+  {
+    role: "Junior Developer",
+    company: "Code Academy",
+    period: "2021 — 2022",
+    description:
+      "Kickstarted my development career building internal tools and learning best practices in agile development environments.",
+    tags: ["JavaScript", "Python", "Git"],
+  },
+];
+---
+
+<section id="experience" class="relative py-32 px-6">
+  <div class="max-w-4xl mx-auto">
+    <!-- Section heading -->
+    <div class="reveal text-center mb-16">
+      <p class="text-accent-cyan text-sm font-medium tracking-[0.3em] uppercase mb-3">My journey</p>
+      <h2 class="text-4xl md:text-5xl font-bold">
+        Work <span class="gradient-text">Experience</span>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent-cyan/30 via-accent-purple/30 to-transparent md:-translate-x-px"></div>
+
+      <div class="space-y-12">
+        {experiences.map((exp, i) => (
+          <div class={`timeline-item relative flex flex-col md:flex-row gap-8 md:gap-0 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
+            {/* Dot on timeline */}
+            <div class="absolute left-4 md:left-1/2 top-8 w-3 h-3 -translate-x-1/2 rounded-full bg-accent-cyan glow-cyan z-10">
+              <div class="absolute inset-0 rounded-full bg-accent-cyan animate-ping opacity-20"></div>
+            </div>
+
+            {/* Content card */}
+            <div class={`${i % 2 === 0 ? "reveal-left md:pr-12 md:text-right" : "reveal-right md:pl-12"} md:w-1/2 pl-12 md:pl-0`}>
+              <div class="glass rounded-2xl p-6 gradient-border transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.04]">
+                <span class="inline-block text-xs font-medium text-accent-cyan bg-accent-cyan/10 px-3 py-1 rounded-full mb-3">
+                  {exp.period}
+                </span>
+                <h3 class="text-lg font-semibold mb-1">{exp.role}</h3>
+                <p class="text-accent-purple text-sm font-medium mb-3">{exp.company}</p>
+                <p class="text-text-secondary text-sm leading-relaxed mb-4">{exp.description}</p>
+                <div class={`flex flex-wrap gap-2 ${i % 2 === 0 ? "md:justify-end" : ""}`}>
+                  {exp.tags.map((tag) => (
+                    <span class="px-2.5 py-0.5 rounded-full text-xs bg-white/[0.04] text-text-secondary border border-glass-border">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Spacer for the other side */}
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

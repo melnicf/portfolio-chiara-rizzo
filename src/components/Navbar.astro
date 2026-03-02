@@ -1,0 +1,197 @@
+---
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 translate-y-0">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="text-xl font-bold gradient-text tracking-tight">FM</a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-8">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="nav-link relative text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-300"
+            data-section={href.slice(1)}
+          >
+            {label}
+            <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-accent-cyan to-accent-purple transition-all duration-300"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile toggle -->
+    <button id="mobile-toggle" class="md:hidden relative z-50 flex flex-col justify-center items-center w-10 h-10" aria-label="Toggle menu">
+      <span class="hamburger-line block w-6 h-0.5 bg-text-primary transition-all duration-300 ease-in-out"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-text-primary transition-all duration-300 ease-in-out mt-1.5"></span>
+      <span class="hamburger-line block w-4 h-0.5 bg-text-primary transition-all duration-300 ease-in-out mt-1.5"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pointer-events-none opacity-0 transition-opacity duration-300">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-bg-primary/90 backdrop-blur-xl"></div>
+
+    <!-- Menu content -->
+    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+      <ul class="flex flex-col items-center gap-8">
+        {links.map(({ href, label }) => (
+          <li class="mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out">
+            <a
+              href={href}
+              class="mobile-nav-link text-2xl font-semibold text-text-secondary hover:text-text-primary transition-colors duration-300"
+              data-section={href.slice(1)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-12 flex items-center gap-4 mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out" style="transition-delay: 0.3s;">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-accent-cyan"></div>
+        <span class="text-text-secondary text-sm">Filip Melnic</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-accent-purple"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.getElementById("navbar")!;
+  const toggle = document.getElementById("mobile-toggle")!;
+  const mobileMenu = document.getElementById("mobile-menu")!;
+  const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+  const hamburgerLines = toggle.querySelectorAll(".hamburger-line") as NodeListOf<HTMLElement>;
+  const menuItems = mobileMenu.querySelectorAll(".mobile-menu-item") as NodeListOf<HTMLElement>;
+
+  let mobileOpen = false;
+  let lastScroll = 0;
+  let scrolled = false;
+
+  function openMobileMenu() {
+    mobileOpen = true;
+    mobileMenu.classList.remove("pointer-events-none", "opacity-0");
+    mobileMenu.classList.add("pointer-events-auto", "opacity-100");
+    document.body.style.overflow = "hidden";
+
+    // Hamburger → X animation
+    hamburgerLines[0].style.transform = "rotate(45deg) translate(5px, 5px)";
+    hamburgerLines[1].style.opacity = "0";
+    hamburgerLines[1].style.transform = "translateX(-10px)";
+    hamburgerLines[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
+    hamburgerLines[2].style.width = "24px";
+
+    // Stagger menu items in
+    menuItems.forEach((item, i) => {
+      setTimeout(() => {
+        item.style.opacity = "1";
+        item.style.transform = "translateY(0)";
+      }, 80 + i * 60);
+    });
+  }
+
+  function closeMobileMenu() {
+    mobileOpen = false;
+    document.body.style.overflow = "";
+
+    // Reset hamburger
+    hamburgerLines[0].style.transform = "";
+    hamburgerLines[1].style.opacity = "1";
+    hamburgerLines[1].style.transform = "";
+    hamburgerLines[2].style.transform = "";
+    hamburgerLines[2].style.width = "";
+
+    // Hide menu items immediately
+    menuItems.forEach((item) => {
+      item.style.opacity = "0";
+      item.style.transform = "translateY(16px)";
+    });
+
+    // Fade out menu
+    mobileMenu.classList.remove("pointer-events-auto", "opacity-100");
+    mobileMenu.classList.add("pointer-events-none", "opacity-0");
+  }
+
+  toggle.addEventListener("click", () => {
+    if (mobileOpen) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
+  // Close on link click
+  mobileMenu.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileOpen) {
+      closeMobileMenu();
+    }
+  });
+
+  // Scroll spy
+  const sections = document.querySelectorAll("section[id]");
+
+  function updateActiveLink() {
+    const scrollPos = window.scrollY + 120;
+    sections.forEach((section) => {
+      const el = section as HTMLElement;
+      const top = el.offsetTop;
+      const height = el.offsetHeight;
+      const id = el.id;
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute("data-section") === id;
+          link.classList.toggle("text-text-primary", isActive);
+          link.classList.toggle("text-text-secondary", !isActive);
+          const underline = link.querySelector("span");
+          if (underline) {
+            (underline as HTMLElement).style.width = isActive ? "100%" : "0";
+          }
+        });
+      }
+    });
+  }
+
+  // Show/hide navbar on scroll + glass effect
+  window.addEventListener("scroll", () => {
+    if (mobileOpen) return;
+
+    const currentScroll = window.scrollY;
+
+    if (currentScroll > 50 && !scrolled) {
+      scrolled = true;
+      navbar.classList.add("glass");
+    } else if (currentScroll <= 50 && scrolled) {
+      scrolled = false;
+      navbar.classList.remove("glass");
+    }
+
+    if (currentScroll > lastScroll && currentScroll > 400) {
+      navbar.style.transform = "translateY(-100%)";
+    } else {
+      navbar.style.transform = "translateY(0)";
+    }
+
+    lastScroll = currentScroll;
+    updateActiveLink();
+  });
+
+  updateActiveLink();
+</script>
