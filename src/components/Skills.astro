@@ -1,48 +1,47 @@
 ---
 const categories = [
   {
-    title: "Frontend",
+    title: "Design",
     skills: [
-      { name: "JavaScript", icon: "JS" },
-      { name: "TypeScript", icon: "TS" },
-      { name: "React", icon: "Re" },
-      { name: "Next.js", icon: "Nx" },
-      { name: "Astro", icon: "As" },
-      { name: "Tailwind CSS", icon: "Tw" },
-    ],
-  },
-  {
-    title: "Backend",
-    skills: [
-      { name: "Node.js", icon: "No" },
-      { name: "Python", icon: "Py" },
-      { name: "PostgreSQL", icon: "Pg" },
-      { name: "MongoDB", icon: "Mg" },
-      { name: "REST APIs", icon: "AP" },
-      { name: "GraphQL", icon: "GQ" },
+      { name: "UI Design", icon: "UI" },
+      { name: "UX Design", icon: "UX" },
+      { name: "Wireframing", icon: "Wf" },
+      { name: "Prototyping", icon: "Pr" },
+      { name: "Visual Design", icon: "Vs" },
+      { name: "Responsive", icon: "Rp" },
     ],
   },
   {
     title: "Tools",
     skills: [
-      { name: "Git", icon: "Gi" },
-      { name: "Docker", icon: "Dk" },
-      { name: "VS Code", icon: "VS" },
       { name: "Figma", icon: "Fi" },
-      { name: "Linux", icon: "Lx" },
-      { name: "CI/CD", icon: "CI" },
+      { name: "Photoshop", icon: "Ps" },
+      { name: "Illustrator", icon: "Ai" },
+      { name: "Canva", icon: "Ca" },
+      { name: "Miro", icon: "Mi" },
+      { name: "Notion", icon: "No" },
+    ],
+  },
+  {
+    title: "Soft Skills",
+    skills: [
+      { name: "User Empathy", icon: "Em" },
+      { name: "Teamwork", icon: "Tw" },
+      { name: "Communication", icon: "Co" },
+      { name: "Problem Solving", icon: "Ps" },
+      { name: "Curiosity", icon: "Cu" },
+      { name: "Adaptability", icon: "Ad" },
     ],
   },
 ];
 ---
 
-<section id="skills" class="relative py-32 px-6">
+<section id="expertise" class="relative py-32 px-6">
   <div class="max-w-6xl mx-auto">
-    <!-- Section heading -->
     <div class="reveal text-center mb-16">
-      <p class="text-accent-cyan text-sm font-medium tracking-[0.3em] uppercase mb-3">What I work with</p>
+      <p class="text-accent-rose text-sm font-medium tracking-[0.3em] uppercase mb-3">What I bring to the table</p>
       <h2 class="text-4xl md:text-5xl font-bold">
-        Tech <span class="gradient-text">Stack</span>
+        My <span class="gradient-text">Expertise</span>
       </h2>
     </div>
 
@@ -50,13 +49,13 @@ const categories = [
       {categories.map((cat, catIndex) => (
         <div class="reveal" style={`transition-delay: ${catIndex * 0.1}s`}>
           <h3 class="text-xl font-semibold mb-6 flex items-center gap-3">
-            <span class="w-8 h-px bg-gradient-to-r from-accent-cyan to-transparent"></span>
+            <span class="w-8 h-px bg-gradient-to-r from-accent-rose to-transparent"></span>
             {cat.title}
           </h3>
           <div class="stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {cat.skills.map((skill) => (
-              <div class="skill-card glass rounded-2xl p-5 text-center gradient-border cursor-default transition-all duration-300 hover:bg-white/[0.04] hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-purple/5">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-accent-cyan/10 to-accent-purple/10 flex items-center justify-center text-lg font-bold gradient-text">
+              <div class="skill-card glass rounded-2xl p-5 text-center gradient-border cursor-default transition-all duration-300 hover:bg-white/[0.04] hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-rose/5">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-accent-rose/10 to-accent-violet/10 flex items-center justify-center text-lg font-bold gradient-text">
                   {skill.icon}
                 </div>
                 <p class="text-sm text-text-secondary font-medium">{skill.name}</p>

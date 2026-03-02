@@ -4,59 +4,54 @@
 <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
   <!-- Parallax decorative elements -->
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div class="parallax-el absolute top-[15%] left-[10%] w-72 h-72 rounded-full bg-accent-cyan/5 blur-[100px] animate-float" data-speed="0.3"></div>
-    <div class="parallax-el absolute bottom-[20%] right-[10%] w-96 h-96 rounded-full bg-accent-purple/5 blur-[120px] animate-float" style="animation-delay: -2s;" data-speed="0.5"></div>
-    <div class="parallax-el absolute top-[40%] right-[25%] w-48 h-48 rounded-full bg-accent-blue/5 blur-[80px] animate-float" style="animation-delay: -4s;" data-speed="0.2"></div>
+    <div class="parallax-el absolute top-[15%] left-[10%] w-72 h-72 rounded-full bg-accent-rose/5 blur-[100px] animate-float" data-speed="0.3"></div>
+    <div class="parallax-el absolute bottom-[20%] right-[10%] w-96 h-96 rounded-full bg-accent-violet/5 blur-[120px] animate-float" style="animation-delay: -2s;" data-speed="0.5"></div>
+    <div class="parallax-el absolute top-[40%] right-[25%] w-48 h-48 rounded-full bg-accent-amber/5 blur-[80px] animate-float" style="animation-delay: -4s;" data-speed="0.2"></div>
 
     <!-- Grid lines -->
     <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
   </div>
 
   <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-    <!-- Greeting -->
     <p class="hero-reveal text-text-secondary text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-6 opacity-0" style="animation: heroFadeUp 0.8s 0.2s forwards;">
       Hello, I'm
     </p>
 
-    <!-- Name -->
     <h1 class="hero-reveal text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4 opacity-0" style="animation: heroFadeUp 0.8s 0.4s forwards;">
-      <span class="gradient-text glow-text">Filip</span>
+      <span class="gradient-text glow-text">Chiara</span>
       <br />
-      <span class="gradient-text glow-text">Melnic</span>
+      <span class="gradient-text glow-text">Rizzo</span>
     </h1>
 
-    <!-- Title with typewriter -->
     <div class="hero-reveal flex items-center justify-center gap-3 mb-10 opacity-0" style="animation: heroFadeUp 0.8s 0.6s forwards;">
-      <div class="h-px w-8 bg-gradient-to-r from-transparent to-accent-cyan"></div>
+      <div class="h-px w-8 bg-gradient-to-r from-transparent to-accent-rose"></div>
       <p id="typewriter" class="text-lg md:text-xl text-text-secondary font-light cursor-blink"></p>
-      <div class="h-px w-8 bg-gradient-to-l from-transparent to-accent-purple"></div>
+      <div class="h-px w-8 bg-gradient-to-l from-transparent to-accent-violet"></div>
     </div>
 
-    <!-- CTA buttons -->
     <div class="hero-reveal flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0" style="animation: heroFadeUp 0.8s 0.8s forwards;">
       <a
-        href="#projects"
+        href="#portfolio"
         class="group relative px-8 py-3.5 rounded-full font-medium text-sm overflow-hidden transition-all duration-300 hover:scale-105"
       >
-        <span class="absolute inset-0 bg-gradient-to-r from-accent-cyan to-accent-blue rounded-full"></span>
-        <span class="absolute inset-[1px] bg-bg-primary rounded-full transition-all duration-300 group-hover:bg-transparent"></span>
-        <span class="relative gradient-text group-hover:text-white group-hover:[-webkit-text-fill-color:white]">View My Work</span>
+        <span class="absolute inset-0 bg-gradient-to-r from-accent-rose to-accent-violet rounded-full"></span>
+        <span class="absolute inset-px bg-bg-primary rounded-full transition-all duration-300 group-hover:bg-transparent"></span>
+        <span class="relative btn-label">View My Work</span>
       </a>
       <a
         href="#contact"
         class="group px-8 py-3.5 rounded-full font-medium text-sm glass gradient-border transition-all duration-300 hover:scale-105 hover:bg-white/5"
       >
-        Contact Me
+        Get in Touch
       </a>
     </div>
-
   </div>
 
   <!-- Scroll indicator -->
   <div class="hero-reveal absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 z-10" style="animation: heroFadeUp 0.8s 1.2s forwards;">
     <span class="text-text-secondary text-xs tracking-widest uppercase">Scroll</span>
     <div class="w-5 h-8 rounded-full border border-glass-border flex items-start justify-center p-1.5">
-      <div class="w-1 h-2 rounded-full bg-accent-cyan animate-bounce"></div>
+      <div class="w-1 h-2 rounded-full bg-accent-rose animate-bounce"></div>
     </div>
   </div>
 </section>
@@ -75,7 +70,7 @@
 </style>
 
 <script>
-  const words = ["Developer", "Problem Solver", "Creative Coder", "Tech Enthusiast"];
+  const words = ["UI/UX Designer", "Detail-Oriented", "Continuous Learner", "Team Player"];
   const el = document.getElementById("typewriter")!;
   let wordIndex = 0;
   let charIndex = 0;
