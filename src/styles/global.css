@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--color-accent-rose) transparent;
 }

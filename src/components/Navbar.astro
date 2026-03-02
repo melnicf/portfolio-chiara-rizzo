@@ -8,8 +8,8 @@ const links = [
 ];
 ---
 
-<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 translate-y-0 border-b border-transparent">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 translate-y-0 border-b border-transparent backdrop-blur-xl">
+  <div class="relative z-[60] max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
     <a href="#" class="text-xl font-bold gradient-text tracking-tight">CR</a>
 
     <!-- Desktop nav -->
@@ -35,32 +35,41 @@ const links = [
       <span class="hamburger-line block w-4 h-0.5 bg-text-primary transition-all duration-300 ease-in-out mt-1.5"></span>
     </button>
   </div>
+</nav>
 
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="md:hidden fixed inset-0 z-40 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div class="absolute inset-0 bg-bg-primary/90 backdrop-blur-xl"></div>
-    <div class="relative z-10 flex flex-col items-center justify-center h-full">
-      <ul class="flex flex-col items-center gap-8">
-        {links.map(({ href, label }) => (
-          <li class="mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out">
-            <a
-              href={href}
-              class="mobile-nav-link text-2xl font-semibold text-text-secondary hover:text-text-primary transition-colors duration-300"
-              data-section={href.slice(1)}
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="mt-12 flex items-center gap-4 mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out" style="transition-delay: 0.3s;">
-        <div class="h-px w-12 bg-gradient-to-r from-transparent to-accent-rose"></div>
-        <span class="text-text-secondary text-sm">Chiara Rizzo</span>
-        <div class="h-px w-12 bg-gradient-to-l from-transparent to-accent-violet"></div>
-      </div>
+<!-- Mobile menu — kept outside <nav> so the nav's backdrop-filter doesn't bleed through -->
+<div id="mobile-menu" class="md:hidden fixed inset-0 z-[45] pointer-events-none transition-opacity duration-300" style="opacity: 0; background-color: #0c0a0e;" aria-hidden="true">
+  <div id="mobile-menu-backdrop" class="absolute inset-0" role="button" tabindex="-1" aria-label="Close menu"></div>
+  <div class="relative z-10 flex flex-col items-center justify-center min-h-[100dvh] px-6 py-24 pt-[env(safe-area-inset-top)] pointer-events-none [&>ul]:pointer-events-auto [&>div]:pointer-events-auto">
+    <ul class="flex flex-col items-center gap-8">
+      {links.map(({ href, label }) => (
+        <li class="mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out">
+          <a
+            href={href}
+            class="mobile-nav-link text-2xl font-semibold text-text-secondary hover:text-text-primary transition-colors duration-300"
+            data-section={href.slice(1)}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-12 flex items-center gap-4 mobile-menu-item translate-y-4 opacity-0 transition-all duration-300 ease-out" style="transition-delay: 0.3s;">
+      <div class="h-px w-12 bg-gradient-to-r from-transparent to-accent-rose"></div>
+      <span class="text-text-secondary text-sm">Chiara Rizzo</span>
+      <div class="h-px w-12 bg-gradient-to-l from-transparent to-accent-violet"></div>
     </div>
   </div>
-</nav>
+</div>
+
+<style>
+  #mobile-menu .mobile-nav-link {
+    color: #9a8e99;
+  }
+  #mobile-menu .mobile-nav-link:hover {
+    color: #f5f0f0;
+  }
+</style>
 
 <script>
   const navbar = document.getElementById("navbar")!;
@@ -74,11 +83,20 @@ const links = [
   let lastScroll = 0;
   let scrolled = false;
 
+  const topBar = navbar.querySelector(".max-w-6xl") ?? navbar.firstElementChild;
+
   function openMobileMenu() {
     mobileOpen = true;
-    mobileMenu.classList.remove("pointer-events-none", "opacity-0");
-    mobileMenu.classList.add("pointer-events-auto", "opacity-100");
+    mobileMenu.classList.remove("pointer-events-none");
+    mobileMenu.classList.add("pointer-events-auto");
+    mobileMenu.style.opacity = "1";
+    mobileMenu.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (topBar instanceof HTMLElement) {
+      topBar.style.background = "var(--color-bg-primary)";
+      topBar.style.position = "relative";
+      topBar.style.zIndex = "70";
+    }
 
     hamburgerLines[0].style.transform = "rotate(45deg) translate(5px, 5px)";
     hamburgerLines[1].style.opacity = "0";
@@ -109,8 +127,15 @@ const links = [
       item.style.transform = "translateY(16px)";
     });
 
-    mobileMenu.classList.remove("pointer-events-auto", "opacity-100");
-    mobileMenu.classList.add("pointer-events-none", "opacity-0");
+    mobileMenu.classList.remove("pointer-events-auto");
+    mobileMenu.classList.add("pointer-events-none");
+    mobileMenu.style.opacity = "0";
+    mobileMenu.setAttribute("aria-hidden", "true");
+    if (topBar instanceof HTMLElement) {
+      topBar.style.background = "";
+      topBar.style.position = "";
+      topBar.style.zIndex = "";
+    }
   }
 
   toggle.addEventListener("click", () => {
@@ -118,12 +143,29 @@ const links = [
     else openMobileMenu();
   });
 
-  mobileMenu.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => closeMobileMenu());
+  mobileMenu.querySelector("#mobile-menu-backdrop")?.addEventListener("click", () => {
+    if (mobileOpen) closeMobileMenu();
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && mobileOpen) closeMobileMenu();
+  });
+
+  // Handle all nav links (desktop + mobile) with smooth scroll
+  document.querySelectorAll('#navbar a[href^="#"], #mobile-menu a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = (link as HTMLAnchorElement).getAttribute("href");
+      if (href?.startsWith("#")) {
+        e.preventDefault();
+        if (mobileOpen) closeMobileMenu();
+        if (href === "#") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const target = document.querySelector(href);
+          target?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
   });
 
   const sections = document.querySelectorAll("section[id]");
@@ -159,13 +201,13 @@ const links = [
       scrolled = true;
       navbar.style.background = "rgba(12, 10, 14, 0.8)";
       navbar.style.backdropFilter = "blur(16px)";
-      navbar.style.webkitBackdropFilter = "blur(16px)";
+      navbar.style.setProperty("-webkit-backdrop-filter", "blur(16px)");
       navbar.style.borderBottomColor = "rgba(255, 255, 255, 0.08)";
     } else if (currentScroll <= 50 && scrolled) {
       scrolled = false;
       navbar.style.background = "";
       navbar.style.backdropFilter = "";
-      navbar.style.webkitBackdropFilter = "";
+      navbar.style.setProperty("-webkit-backdrop-filter", "");
       navbar.style.borderBottomColor = "transparent";
     }
 
